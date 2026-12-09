@@ -1,23 +1,368 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-   <link rel="stylesheet" href="stylesheet.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-   
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Student Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #6182be;
+    line-height: 1.7;
+}
+
+header {
+    background: #172b4d;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h2 { color: #ca7dce; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+nav a:hover { color: #69c4c8; }
+
+.hero {
+    padding: 90px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    background: white;
+}
+
+.hero-content { max-width: 600px; }
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero h1 span { color: #168b91; }
+
+.hero p { color: #64748b; }
+
+.profile {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 7px solid #d6f0ef;
+    background: #ddd;
+}
+
+.tag {
+    color: #168b91;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+section { padding: 65px 10%; }
+
+.section-title {
+    text-align: center;
+    color: #172b4d;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.about {
+    text-align: center;
+    background: #eef6f8;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #172b4d12;
+    border-bottom: 3px solid #168b91;
+}
+
+.card h3 {
+    color: #168b91;
+    margin-bottom: 12px;
+}
+
+.card p { color: #64748b; }
+
+.education {
+    background: #eef6f8;
+    text-align: center;
+}
+
+.education-box {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.career {
+    background: #172b4d;
+    color: white;
+    text-align: center;
+}
+
+.career .section-title { color: #69c4c8; }
+
+.career p {
+    max-width: 750px;
+    margin: auto;
+}
+
+.contact {
+    text-align: center;
+    background: white;
+}
+
+.contact p { margin: 8px; }
+
+footer {
+    background: #101e36;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+.controls {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+}
+
+button, .upload {
+    background: #168b91;
+    color: white;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+}
+
+button:hover, .upload:hover { background: #116b70; }
+
+#photoUpload { display: none; }
+
+.editing [contenteditable="true"] {
+    outline: 2px dashed #168b91;
+    padding: 3px;
+}
+
+@media(max-width: 700px) {
+    .hero { justify-content: center; text-align: center; }
+    .hero h1 { font-size: 36px; }
+    header { justify-content: center; gap: 15px; }
+    nav a { margin: 5px; display: inline-block; }
+}
+</style>
 </head>
-<body> 
 
-    <h1> <em>welcome to my website </h1>
-     <p style=" color :blue"> <em><happy <br>na<br>birthday<br>mo pa.</p>
-     <a href="https://www.passport.gov.ph/">click this first</a>
-     <img src="images\money.jpg" width="220" height="277" >
-     </i>
+<body>
 
- 
+<header>
+    <h2>MY PORTFOLIO</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>Hi, I'm <span contenteditable="true>Ma. Angela C. Arroyo</span></h1>
+
+        <h3 contenteditable="true">Ma. Angela C. Arroyo</h3>
+
+        <p contenteditable="true">
+            I am a motivated college student passionate about
+            learning, personal development, and building the
+            knowledge and skills needed for my future career.
+        </p>
+    </div>
+
+    <img id="profilePic" class="profile"
+    src="Messenger_creation_45966C4F-621B-4157-950E-067DB43DF87D.png"
+    alt="Profile Photo">
+        
+</div>
+
+<section class="about" id="about">
+    <h2 class="section-title">About Me</h2>
+    <p contenteditable="true">
+        I am a dedicated college student who values education,
+        responsibility, and continuous improvement. I enjoy
+        exploring new ideas, participating in learning
+        experiences, and developing my abilities. My goal is
+        to become a skilled and responsible professional.
+    </p>
+</section>
+
+<section id="education" class="education">
+    <h2 class="section-title">Educational Background</h2>
+
+    <div class="education-box">
+        <h3 contenteditable="true">College </h3>
+        <p contenteditable="true">lyceum of the southern Luzon</p>
+        <p contenteditable="true">First year BS information system</p>
+        <p contenteditable="true">2026 – Present</p>
+        <br>
+        <h3 contenteditable="true">Senior High School</h3>
+        <p contenteditable="true">Balayan , Senior High School</p>
+        <p contenteditable="true">Accountancy, Business and Management</p>
+        <p contenteditable="true">2026</p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">My Skills</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3 contenteditable="true">C++</h3>
+            <p contenteditable="true">
+                Basic knowledge of programming, writing code, and solving problems using C++.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 contenteditable="true">Technical Skills</h3>
+            <p contenteditable="true">
+                Knowledge of computer applications,
+                digital tools, and technology.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 contenteditable="true">JavaScript</h3>
+            <p contenteditable="true">
+                Knowledge of creating interactive and dynamic website features.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 contenteditable="true">html</h3>
+            <p contenteditable="true">
+                Ability to structure and create web pages using HTML elements.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="about">
+    <h2 class="section-title">Projects & Achievements</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3 contenteditable="true">Entrepreneur</h3>
+            <p contenteditable="true">
+                Add your Selling Goods
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 contenteditable="true">Achievements</h3>
+            < contenteditable="true">
+                 Reseach Published
+        </div>
+
+        <div class="card">
+            <h3 contenteditable="true">Experience</h3>
+            <p contenteditable="true">
+                Volunteer in School Activities
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="career">
+    <h2 class="section-title">Career Objective</h2>
+
+    <p contenteditable="true">
+        My objective is to apply the knowledge and skills
+        I gain throughout my college journey in a professional
+        environment. I aim to continue learning, overcome
+        challenges, and contribute positively to my future
+        workplace and community.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <p>Email: <span contenteditable="true">angelaarroyo10092024@email.com</span></p>
+    <p>Phone: <span contenteditable="true">09276737762</span></p>
+    <p>Location: <span contenteditable="true">Brgy. Putol, Balayan , Batangas</span></p>
+</section>
+
+<footer>
+    <p contenteditable="true">© 2026 My College Portfolio. All Rights Reserved.</p>
+</footer>
+
+<div class="controls">
+    <button onclick="toggleEdit()" id="editBtn">✏️ Edit Website</button>
+    <button onclick="saveWebsite()">💾 Save Changes</button>
+
+    <label class="upload" for="photoUpload">📷 Upload Photo</label>
+    <input type="file" id="photoUpload" accept="image/*">
+
+    <button onclick="downloadWebsite()">⬇ Download Website</button>
+</div>
+
+<script>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</script>
+
 </body>
 </html>
+
+
+
+
+
+
